@@ -127,6 +127,17 @@ render();
 }
 }
 render();
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://bxksgemynekzmxvhcirh.supabase.co";
+const SUPABASE_KEY = "WEKA_PUBLISHABLE_KEY_YAKO_HAPA";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </script>
 </body>
 </html>
