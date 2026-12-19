@@ -5,86 +5,245 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>POZOO APK STORE</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
-header{background:#111;padding:22px 15px;text-align:center;border-bottom:1px solid #c99b35}
-h1{color:#d9ad45;margin:0;letter-spacing:3px}
-header p{color:#aaa;font-size:12px}
-.search{padding:18px}
-input{width:100%;padding:15px;border:1px solid #bd963c;border-radius:8px;background:#171717;color:white;font-size:16px}
-nav{display:flex;gap:8px;padding:0 15px 15px;overflow:auto}
-nav button{background:#181818;color:#dcb34f;border:1px solid #9b772c;padding:11px 16px;border-radius:20px;white-space:nowrap}
-nav button.active{background:#d6aa42;color:#080808}
-h2{padding:0 16px;color:#e0b84e}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;padding:15px}
-.app{background:#151515;border:1px solid #333;border-radius:12px;padding:15px}
-.app .icon{font-size:35px}
-.app h3{margin:10px 0 5px;font-size:16px}
-.app p{color:#aaa;font-size:12px}
-.tag{color:#dcb34f;font-size:11px}
-.download{display:block;text-align:center;background:#d6aa42;color:#090909;text-decoration:none;padding:10px;border-radius:7px;font-weight:bold;margin-top:12px}
-footer{text-align:center;color:#777;padding:30px 10px;font-size:12px}
-#empty{display:none;text-align:center;color:#aaa;padding:30px}
+body{
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111;
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:2px solid #d4af37;
+}
+.logo{
+ color:#d4af37;
+ font-size:27px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+header p{color:#aaa;font-size:13px}
+.admin-link{
+ display:inline-block;
+ margin-top:10px;
+ color:#080808;
+ background:#d4af37;
+ padding:10px 18px;
+ border-radius:5px;
+ text-decoration:none;
+ font-weight:bold;
+}
+.search-box{
+ padding:18px;
+ text-align:center;
+}
+input{
+ width:95%;
+ max-width:550px;
+ padding:14px;
+ border:1px solid #d4af37;
+ border-radius:7px;
+ background:#171717;
+ color:white;
+ font-size:16px;
+}
+.categories{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:10px;
+}
+.categories button{
+ background:#171717;
+ color:#d4af37;
+ border:1px solid #d4af37;
+ padding:10px 17px;
+ border-radius:20px;
+ cursor:pointer;
+}
+.categories button.active{
+ background:#d4af37;
+ color:black;
+}
+h2{
+ color:#d4af37;
+ text-align:center;
+ margin-top:25px;
+}
+#grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:16px;
+ padding:18px;
+ max-width:1100px;
+ margin:auto;
+}
+.app-card{
+ background:#151515;
+ border:1px solid #333;
+ border-radius:10px;
+ padding:20px;
+ text-align:center;
+}
+.app-icon{font-size:42px}
+.app-card h3{color:#d4af37}
+.app-card p{color:#bbb;font-size:14px}
+.download{
+ display:inline-block;
+ background:#d4af37;
+ color:black;
+ padding:11px 20px;
+ border-radius:5px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:10px;
+}
+.empty{
+ text-align:center;
+ color:#aaa;
+ padding:30px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#777;
+ border-top:1px solid #333;
+ margin-top:30px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>POZOO APK STORE</h1>
-<p>YOUR WORLD OF APPS & GAMES</p>
+ <div class="logo">POZOO APK STORE</div>
+ <p>Discover Apps • Games • More</p>
+ <a class="admin-link" href="admin.html">ADMIN DASHBOARD</a>
 </header>
 
-<div class="search">
-<input id="search" type="search" placeholder="Search apps and games..." oninput="filterApps()">
+<div class="search-box">
+ <input id="search" type="text"
+ placeholder="Search apps and games..."
+ oninput="filterApps()">
 </div>
 
-<nav>
-<button class="active" onclick="choose('All',this)">All</button>
-<button onclick="choose('Apps',this)">Apps</button>
-<button onclick="choose('Games',this)">Games</button>
-<button onclick="choose('MOD APK',this)">MOD APK</button>
-</nav>
+<div class="categories">
+ <button class="active" onclick="chooseCategory('All',this)">All</button>
+ <button onclick="chooseCategory('Apps',this)">Apps</button>
+ <button onclick="chooseCategory('Games',this)">Games</button>
+ <button onclick="chooseCategory('MOD APK',this)">MOD APK</button>
+</div>
 
-<h2>Explore Store</h2>
-<div class="grid" id="grid">
-<div class="app" data-category="Apps">
-<div class="icon">📱</div><h3>Apps Collection</h3>
-<p>Discover useful Android apps.</p><span class="tag">APPS</span>
-<a class="download" href="#" onclick="alert('Coming soon: authorized APK files');return false">Coming Soon</a>
-</div>
-<div class="app" data-category="Games">
-<div class="icon">🎮</div><h3>Games Collection</h3>
-<p>Explore Android games.</p><span class="tag">GAMES</span>
-<a class="download" href="#" onclick="alert('Coming soon: authorized game files');return false">Coming Soon</a>
-</div>
-<div class="app" data-category="MOD APK">
-<div class="icon">⚡</div><h3>MOD APK Collection</h3>
-<p>Discover authorized modifications.</p><span class="tag">MOD APK</span>
-<a class="download" href="#" onclick="alert('Coming soon: authorized MOD files');return false">Coming Soon</a>
-</div>
-</div>
-<div id="empty">No results found.</div>
-<footer>© 2026 POZOO APK STORE. All rights reserved.</footer>
+<h2>EXPLORE STORE</h2>
+
+<div id="grid"></div>
+
+<footer>
+ © 2026 POZOO APK STORE
+</footer>
 
 <script>
-let category='All';
-function choose(value,button){
- category=value;
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
+let selectedCategory = "All";
+
+function loadApps(){
+ const grid = document.getElementById("grid");
+ grid.replaceChildren();
+
+ let apps = [];
+
+ try {
+   apps = JSON.parse(localStorage.getItem("pozooApps") || "[]");
+ } catch(error) {
+   apps = [];
+ }
+
+ if(!Array.isArray(apps) || apps.length === 0){
+   const message = document.createElement("div");
+   message.className = "empty";
+   message.textContent =
+   "No APKs added yet. Open Admin Dashboard to add your first app.";
+   grid.appendChild(message);
+   return;
+ }
+
+ apps.forEach(app => {
+   const card = document.createElement("div");
+   card.className = "app-card";
+   card.dataset.category = app.category || "Apps";
+
+   const icon = document.createElement("div");
+   icon.className = "app-icon";
+   icon.textContent =
+     app.category === "Games" ? "🎮" :
+     app.category === "MOD APK" ? "⚡" : "📱";
+
+   const name = document.createElement("h3");
+   name.textContent = app.name || "Unnamed App";
+
+   const category = document.createElement("p");
+   category.textContent = "Category: " + (app.category || "Apps");
+
+   const version = document.createElement("p");
+   version.textContent = "Version: " + (app.version || "Not specified");
+
+   const description = document.createElement("p");
+   description.textContent = app.description || "No description available.";
+
+   card.append(icon,name,category,version,description);
+
+   try {
+     const url = new URL(app.url);
+     if(url.protocol === "https:"){
+       const link = document.createElement("a");
+       link.className = "download";
+       link.href = url.href;
+       link.target = "_blank";
+       link.rel = "noopener noreferrer";
+       link.textContent = "DOWNLOAD APK";
+       card.appendChild(link);
+     }
+   } catch(error) {}
+
+   grid.appendChild(card);
+ });
+
  filterApps();
 }
-function filterApps(){
- const q=document.getElementById('search').value.toLowerCase();
- let count=0;
- document.querySelectorAll('.app').forEach(app=>{
- const matchCategory=category==='All'||app.dataset.category===category;
- const matchText=app.innerText.toLowerCase().includes(q);
- app.style.display=matchCategory&&matchText?'block':'none';
- if(matchCategory&&matchText)count++;
- });
- document.getElementById('empty').style.display=count?'none':'block';
+
+function chooseCategory(category,button){
+ selectedCategory = category;
+
+ document.querySelectorAll(".categories button")
+ .forEach(btn => btn.classList.remove("active"));
+
+ button.classList.add("active");
+ filterApps();
 }
+
+function filterApps(){
+ const search = document.getElementById("search")
+ .value.toLowerCase();
+
+ document.querySelectorAll(".app-card").forEach(card => {
+   const matchesSearch =
+     card.textContent.toLowerCase().includes(search);
+
+   const matchesCategory =
+     selectedCategory === "All" ||
+     card.dataset.category === selectedCategory;
+
+   card.style.display =
+     matchesSearch && matchesCategory ? "" : "none";
+ });
+}
+
+loadApps();
 </script>
+
 </body>
 </html>
