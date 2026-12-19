@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POZOO ADMIN DASHBOARD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#141414;border-bottom:1px solid #c99b35}
+h1{color:#dfb64d;margin:0;font-size:22px}
+header p{color:#aaa;font-size:12px}
+main{padding:18px;max-width:650px;margin:auto}
+.card{background:#151515;border:1px solid #444;border-radius:12px;padding:18px;margin-bottom:18px}
+h2{color:#dfb64d;font-size:18px}
+label{display:block;margin:15px 0 7px;color:#ccc;font-size:13px}
+input,textarea,select{width:100%;padding:13px;background:#080808;border:1px solid #705b2c;border-radius:7px;color:white}
+textarea{height:80px}
+button{width:100%;padding:14px;background:#d5aa42;border:0;border-radius:7px;font-weight:bold;margin-top:18px}
+.item{padding:12px;border-bottom:1px solid #444}
+.item strong{color:#dfb64d}
+.delete{background:#8c2929;color:white;margin-top:8px}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>POZOO ADMIN</h1>
+<p>APK STORE MANAGEMENT SYSTEM</p>
+</header>
+<main>
+<div class="card">
+<h2>+ ADD NEW APK</h2>
+
+<label>App Name</label>
+<input id="name" placeholder="Enter app name">
+
+<label>Category</label>
+<select id="category">
+<option>Apps</option>
+<option>Games</option>
+<option>MOD APK</option>
+</select>
+
+<label>Version</label>
+<input id="version" placeholder="e.g. 1.0.0">
+
+<label>Description</label>
+<textarea id="description" placeholder="App description"></textarea>
+
+<label>APK Download URL</label>
+<input id="url" type="url" placeholder="Authorized APK file link">
+
+<button onclick="addApp()">ADD APK</button>
+<small>Only add APK files you have permission to distribute.</small>
+</div>
+
+<div class="card">
+<h2>STORE INVENTORY</h2>
+<div id="inventory">No apps added yet.</div>
+</div>
+</main>
+
+<script>
+let apps=JSON.parse(localStorage.getItem('pozooApps')||'[]');
+
+function render(){
+let box=document.getElementById('inventory');
+if(!apps.length){box.textContent='No apps added yet.';return;}
+box.innerHTML='';
+apps.forEach((app,i)=>{
+let div=document.createElement('div');
+div.className='item';
+let title=document.createElement('strong');
+title.textContent=app.name;
+let details=document.createElement('p');
+details.textContent=app.category+' | Version '+app.version;
+let desc=document.createElement('small');
+desc.textContent=app.description;
+let del=document.createElement('button');
+del.className='delete';
+del.textContent='DELETE';
+del.onclick=()=>removeApp(i);
+div.append(title,details,desc,del);
+box.appendChild(div);
+});
+}
+
+function addApp(){
+let name=document.getElementById('name').value.trim();
+let version=document.getElementById('version').value.trim();
+let description=document.getElementById('description').value.trim();
+let url=document.getElementById('url').value.trim();
+let category=document.getElementById('category').value;
+
+if(!name||!version||!url){
+alert('Please enter app name, version and download URL.');
+return;
+}
+try{
+let parsed=new URL(url);
+if(parsed.protocol!=='https:'){
+alert('Use a secure HTTPS download link.');
+return;
+}
+}catch(e){
+alert('Enter a valid download URL.');
+return;
+}
+
+apps.push({name,category,version,description,url});
+localStorage.setItem('pozooApps',JSON.stringify(apps));
+document.getElementById('name').value='';
+document.getElementById('version').value='';
+document.getElementById('description').value='';
+document.getElementById('url').value='';
+render();
+alert('App added to this browser!');
+}
+
+function removeApp(i){
+if(confirm('Delete this app?')){
+apps.splice(i,1);
+localStorage.setItem('pozooApps',JSON.stringify(apps));
+render();
+}
+}
+render();
+</script>
+</body>
+</html>
